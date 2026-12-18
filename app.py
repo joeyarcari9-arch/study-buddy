@@ -19,11 +19,19 @@ if "chat" not in st.session_state:
 # Show the earlier messages
 for msg in st.session_state.messages:
     st.chat_message(msg["role"]).write(msg["text"])
+# Sidebar for quiz mode
+with st.sidebar:
+    topic = st.text_input("Quiz topic", "C++")
+    quiz = st.button("Quiz me")
 # Get the question, send it, and show the answer
 question = st.chat_input("Ask me something")
+shown = question
+if quiz:
+    question = "Quiz me with one clear question about " + topic + ". When I answer, tell me if I'm right."
+    shown = "Quiz me on " + topic
 if question:
-    st.chat_message("user").write(question)
+    st.chat_message("user").write(shown)
     response = st.session_state.chat.send_message(question)
     st.chat_message("assistant").write(response.text)
-    st.session_state.messages.append({"role": "user", "text": question})
+    st.session_state.messages.append({"role": "user", "text": shown})
     st.session_state.messages.append({"role": "assistant", "text": response.text})
