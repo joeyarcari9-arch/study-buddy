@@ -14,7 +14,7 @@ st.title("Study Buddy")
 if "chat" not in st.session_state:
     st.session_state.chat = client.chats.create(
         model="gemini-3.5-flash-lite",
-        config={"system_instruction": "You're a study buddy. Give one small hint in one short sentence, never the full answer. If I get something wrong, add a last line that starts with NOTE: and says in a few words what I got wrong."},
+        config={"system_instruction": "You're a study buddy. Give one small hint in one short sentence, never the full answer. If I get something wrong, add a last line that starts with NOTE: and says in a few words what I got wrong. Never put the answer in the note."},
     )
     st.session_state.messages = []
 # Show the earlier messages
@@ -28,6 +28,8 @@ with st.sidebar:
     note = st.text_input("Add a note")
     if st.button("Save note") and note and note not in read_notes("subject"):
         add_note("subject", note)
+    st.subheader("What I remember")
+    st.text(read_notes(subject))
 # Get the question, send it, and show the answer
 question = st.chat_input("Ask me something")
 shown = question

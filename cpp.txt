@@ -1,2 +1,3 @@
 i mix up pointers
 You used "null" instead of the C++ keyword "void".
+You named the insertion operator instead of the output stream object.
