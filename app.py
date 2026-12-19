@@ -24,7 +24,7 @@ for msg in st.session_state.messages:
     st.chat_message(msg["role"]).write(msg["text"])
 # Sidebar for quiz mode
 with st.sidebar:
-    subject = st.selectbox("Subject", ["cpp", "precalc"])
+    subject = st.selectbox("Subject", ["cpp", "precalc", "leetcode"])
     topic = st.text_input("Quiz topic", "C++")
     quiz = st.button("Quiz me")
     review = st.button("Review my mistakes")
