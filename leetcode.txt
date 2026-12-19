@@ -1,2 +1,6 @@
-Assigned to input array instead of output array.
 Used the input array instead of a separate result array.
+Used a hash set instead of a frequency counter like a hash map or array.
+Checked character values for zero instead of building frequency counts.
+Used undefined variables and incorrect parameter names.
+Forgot to return the result of the `all()` check.
+Explained immutability instead of why a separate array is needed for counting.
