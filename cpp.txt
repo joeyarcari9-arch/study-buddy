@@ -1,3 +1,5 @@
-i mix up pointers
 You used "null" instead of the C++ keyword "void".
 You named the insertion operator instead of the output stream object.
+You misspelled insertion.
+You used "null" instead of the correct type keyword.
+You gave the symbol instead of explaining the pointer concept.
