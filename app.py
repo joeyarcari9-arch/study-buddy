@@ -2,6 +2,10 @@ import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 from notebook import read_notes, add_note, remove_note
+# LeetCode coaching rules
+LEETCODE = ("For LeetCode: before any code, ask me what I need to remember as I walk the list. "
+            "If I'm stuck, explain the trick in plain words, then give the code in tiny pieces. "
+            "If this problem is in my notes, have me redo it from a blank page. ")
 
 # The buddy's rules, kept short so the model actually follows them
 RULES = (
@@ -82,8 +86,9 @@ elif review and read_notes(subject).strip():
 # Send it, grade it, level up or down, and feed the next rep
 if question:
     st.session_state.messages.append({"role": "user", "text": shown})
+    extra = LEETCODE if subject == "leetcode" else ""
     response = st.session_state.chat.send_message(
-        "My study notes: " + read_notes(subject) + "\nMy message: " + question)
+        extra + "My study notes: " + read_notes(subject) + "\nMy message: " + question)
 
     right = False
     wrong = False
